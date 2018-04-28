@@ -1,0 +1,36 @@
+http://joxi.ru/Vm669gDFDolJ9m
+
+Нужно в шаблоне news.detail добавить в файл result_modifier.php следующий код:    
+`<?$arResult["GALLERY"] = array();   
+   if(isset($arResult["PROPERTIES"]["GALLERY"]["VALUE"]) && is_array($arResult["PROPERTIES"]["GALLERY"]["VALUE"]))   
+   {   
+      foreach($arResult["PROPERTIES"]["GALLERY"]["VALUE"] as $FILE)   
+      {   
+         $FILE = CFile::GetFileArray($FILE);   
+         if(is_array($FILE))   
+            $arResult["GALLERY"][]=$FILE;   
+      }   
+   }   
+?>`
+Где GALLERY, это свойство, которое берется из инфоблока.
+тем самым мы сможем обращаться к массиву фотографий также, как это происходит в шаблоне каталога: $arResult["GALLERY"].
+
+Далее копируем код из шаблона каталога для вывода изображений в шаблон новостей news.detail:
+` <div class="gallery__large">
+      <ul class="slider__list">
+         <?foreach($arResult["GALLERY"] as $PHOTO):?> 
+           <? $file = CFile::ResizeImageGet($PHOTO, array('width'=>700, 'height'=>'430'), BX_RESIZE_IMAGE_EXACT, true); ?>
+         <li class="slider__entry"><img src="<?=$file["src"]?>" alt=""></li>
+        <?endforeach?> 
+      </ul>
+  </div>
+  <div class="gallery__nav">
+      <ul class="nav__list">
+         <?foreach($arResult["GALLERY"] as $PHOTO):?>
+         <? $file = CFile::ResizeImageGet($PHOTO, array('width'=>140, 'height'=>'86'), BX_RESIZE_IMAGE_EXACT, true); ?>
+         <li class="slider__entry"><img src="<?=$file["src"]?>" alt=""></li>
+         <?endforeach?> 
+       </ul>
+  </div>`
+
+
