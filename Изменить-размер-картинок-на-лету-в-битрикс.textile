@@ -1,9 +1,9 @@
 Для того, чтобы отресайзерить уже загруженные изображения в нужном месте шаблона компонента, вставляем:
 
-`<? 
+<pre><code><? 
       $renderImage = CFile::ResizeImageGet($arItem["PREVIEW_PICTURE"], Array("width" => НОВАЯ_ШИРИНА, "height" => НОВАЯ_ВЫСОТА), BX_RESIZE_IMAGE_EXACT, false); 
       echo '<img alt="'.$arItem["NAME"].'" src="'.$renderImage["src"].'" />'; 
-?>`
+?></code></pre>
 
 Параметры масштабирования и обрезки можно установить такими переменными 
 - BX_RESIZE_IMAGE_EXACT - масштабирует в прямоугольник $arSize c сохранением пропорций, обрезая лишнее (в примере выше именно оно); 
