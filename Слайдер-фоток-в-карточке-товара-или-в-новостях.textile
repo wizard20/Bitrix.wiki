@@ -1,7 +1,7 @@
 http://joxi.ru/Vm669gDFDolJ9m
 
 Нужно в шаблоне news.detail добавить в файл result_modifier.php следующий код:    
-`<?$arResult["GALLERY"] = array();   
+<pre><code><?$arResult["GALLERY"] = array();   
    if(isset($arResult["PROPERTIES"]["GALLERY"]["VALUE"]) && is_array($arResult["PROPERTIES"]["GALLERY"]["VALUE"]))   
    {   
       foreach($arResult["PROPERTIES"]["GALLERY"]["VALUE"] as $FILE)   
@@ -11,12 +11,12 @@ http://joxi.ru/Vm669gDFDolJ9m
             $arResult["GALLERY"][]=$FILE;   
       }   
    }   
-?>`
+?></code></pre>
 Где GALLERY, это свойство, которое берется из инфоблока.
 тем самым мы сможем обращаться к массиву фотографий также, как это происходит в шаблоне каталога: $arResult["GALLERY"].
 
 Далее копируем код из шаблона каталога для вывода изображений в шаблон новостей news.detail:
-` <div class="gallery__large">
+<pre><code><div class="gallery__large">
       <ul class="slider__list">
          <?foreach($arResult["GALLERY"] as $PHOTO):?> 
            <? $file = CFile::ResizeImageGet($PHOTO, array('width'=>700, 'height'=>'430'), BX_RESIZE_IMAGE_EXACT, true); ?>
@@ -31,6 +31,6 @@ http://joxi.ru/Vm669gDFDolJ9m
          <li class="slider__entry"><img src="<?=$file["src"]?>" alt=""></li>
          <?endforeach?> 
        </ul>
-  </div>`
+  </div></code></pre>
 
 
