@@ -1,7 +1,7 @@
 Для вывода иконки в каталоге, для начала у раздела создаем текстовое доп. поле назовем его к примеру "UF_SVG"
 Для вывода создаем файл result_modifier.php
 Там будет следующий код:
-<?php
+<pre><code><?php
 
 foreach ($arResult['SECTIONS'] as &$section) {
 	$query = CIBlockSection::GetList(
@@ -15,7 +15,7 @@ foreach ($arResult['SECTIONS'] as &$section) {
 		$section['ICON'] = $row['UF_SVG'];
 	}
 	//var_dump($query->Fetch());
-}
+}</code></pre>
 
 А в сам шаблон template.php
 вводим <?=$arSection['ICON'];?>  
