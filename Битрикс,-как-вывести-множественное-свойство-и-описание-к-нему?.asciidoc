@@ -1,0 +1,5 @@
+Выводим значение и описание множественного свойства MY_PROPERTY
+
+<?foreach($arResult["PROPERTIES"]["MY_PROPERTY"]["VALUE"] as $k=>$value):?>
+<?=$value?><?=$arResult["PROPERTIES"]["MY_PROPERTY"]["DESCRIPTION"][$k]?>
+<?endforeach?> 
