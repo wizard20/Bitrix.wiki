@@ -1,0 +1,18 @@
+<?php
+use Bitrix\Highloadblock\HighloadBlockTable as HLBT;
+	CModule::IncludeModule('highloadblock');
+	$highblock_id = 1;
+	$hl_block = HLBT::getById($highblock_id)->fetch();
+	$entity = HLBT::compileEntity($hl_block);
+	$entity_data_class = $entity->getDataClass();
+	$rs_data = $entity_data_class::getList(array(
+	   'select' => array('*')
+	));
+	while ($el = $rs_data->fetch()){
+	    echo $el['UF_NAME']; echo '<br>';
+	    $img_path = CFile::GetPath($el["UF_FILE"]); //ПОЛУЧАЕМ ПУСТЬ К КАРТИНКЕ
+        echo '<img src="'.$img_path.'" width="60" hspace="5px" alt="'.$img_path.'"/>'; 
+	    echo $el['UF_DESCRIPTION'];  echo '<br>';
+
+	}
+?>
