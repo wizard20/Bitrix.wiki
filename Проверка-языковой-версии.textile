@@ -3,3 +3,6 @@
 <?} elseif (LANGUAGE_ID == 'en') {?>
     а это для английской
 <?}?>
+
+
+"Источник":https://romapad.ru/neskolko-yazykovyh-versij-sajta-na-bitrikse-spravochnik-cheklist/
