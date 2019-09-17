@@ -7,3 +7,21 @@
 <?/* Если мы НЕ находимся на главной */?> 
 <? if ($APPLICATION->GetCurPage(false) !== '/'): ?> 
 <? endif; ?>`
+
+
+
+               <?php if(CSite::InDir('/scrap-metal/black/')) {
+                    echo "<div class=\"form__title\">Заказать вывоз металлолома прямо сейчас</div>";
+                    } else { echo "";}?>
+                <?php if(CSite::InDir('/scrap-metal/colored/')) {
+                    echo "<div class=\"form__title\">Заказать вывоз металлолома прямо сейчас</div>";
+                    } else { echo "";}?>
+                <?php if(CSite::InDir('/scrap-metal/plastik/')) {
+                    echo "<div class=\"form__title\">Заказать вывоз пластика прямо сейчас</div>";
+                    } else { echo "";}?>
+                <?php if(CSite::InDir('/scrap-metal/makulatura/')) {
+                    echo "<div class=\"form__title\">Заказать вывоз макулатуры прямо сейчас</div>";
+                    } else { echo "";}?>
+                <?php if(CSite::InDir('/scrap-metal/kabels/')) {
+                    echo "<div class=\"form__title\">Заказать вывоз кабеля прямо сейчас</div>";
+                    } else { echo "";}?> 
