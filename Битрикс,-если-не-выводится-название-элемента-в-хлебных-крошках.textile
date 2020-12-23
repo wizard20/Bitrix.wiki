@@ -1,0 +1,7 @@
+В шаблон footer.php
+Добавляем следующий код:
+<?
+if (strstr($_SERVER['PHP_SELF'], '.php')):
+  $APPLICATION->AddChainItem($APPLICATION->arPageProperties['TITLE']);
+endif;
+?>
