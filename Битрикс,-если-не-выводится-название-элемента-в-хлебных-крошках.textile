@@ -5,3 +5,17 @@ if (strstr($_SERVER['PHP_SELF'], '.php')):
   $APPLICATION->AddChainItem($APPLICATION->arPageProperties['TITLE']);
 endif;
 ?>
+
+Либо
+
+<? // этот код в файл result_modifier.php
+if($arParams['ADD_SECTIONS_CHAIN'] && !empty($arResult['NAME']))
+{
+
+    $arResult['SECTION']['PATH'][] = array(
+
+        'NAME' => $arResult['NAME'],
+        'PATH' => ''
+    );
+}
+?>
