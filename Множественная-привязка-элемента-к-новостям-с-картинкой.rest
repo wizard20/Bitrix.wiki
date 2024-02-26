@@ -1,4 +1,4 @@
-`<?
+<?
 if (is_array($arResult['PROPERTIES']["OPCII"]["VALUE"]) && count($arResult['PROPERTIES']["OPCII"]["VALUE"]) > 0) {
 ?>
 <ul class="subProd">
@@ -17,4 +17,4 @@ if (is_array($arResult['PROPERTIES']["OPCII"]["VALUE"]) && count($arResult['PROP
 </ul><br clear="all"/>
 <?
 }
-?>`
+?>
